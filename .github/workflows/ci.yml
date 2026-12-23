@@ -17,7 +17,7 @@ jobs:
       uses: action/checkout@v7
 
      - name: Set up Python 3.12
-       uses: action/setup-python@v3
+       uses: action/setup-python@v7
        with:
          python-version: "3.12"
 
