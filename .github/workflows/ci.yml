@@ -1,0 +1,35 @@
+name: CI-PR Reqest
+on: 
+   push: 
+     branches: 
+          -main
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  code-test:
+   runs-on: ubuntu-latest
+   timeout-minutes: 5
+   steps:
+     - name: Checkout repository
+      uses: action/checkout@v7
+
+     - name: Set up Python 3.12
+       uses: action/setup-python@v3
+       with:
+         python-version: "3.12"
+
+     - name: Install dependencies
+       run: pip install -r requirements-dev.txt
+       run: pip install -r requirements.txt
+
+     - name: Ruff check 
+       run: ruff check .
+
+     - name: Run unit tests (pytest)
+       run:  python -m pytest -v
+            
+    
+   
