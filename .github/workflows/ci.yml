@@ -14,7 +14,7 @@ jobs:
    timeout-minutes: 5
    steps:
      - name: Checkout repository
-      uses: action/checkout@v7
+       uses: action/checkout@v7
 
      - name: Set up Python 3.12
        uses: action/setup-python@v7
