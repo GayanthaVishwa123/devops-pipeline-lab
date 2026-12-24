@@ -15,19 +15,14 @@ jobs:
    steps:
      - name: Checkout repository
        uses: actions/checkout@v7
-
      - name: Set up Python 3.12
        uses: actions/setup-python@v7
        with:
          python-version: "3.12"
-
      - name: Install dependencies
        run: pip install -r src/requirements-dev.txt -r src/requirements.txt
-      
-
      - name: Ruff check 
        run: ruff check .
-
      - name: Run unit tests (pytest)
        run:  python -m pytest -v
             
